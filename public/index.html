@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Transporte - Panel Básico</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <h1>Transporte - Panel</h1>
+
+  <main class="container">
+  <!-- Pantalla de login inicial -->
+  <section class="card" id="login-card">
+    <h2>Acceso</h2>
+    <div class="login-wrapper">
+      <div class="login-column">
+        <h3>Login</h3>
+        <input id="login-username" placeholder="Usuario" />
+        <input id="login-password" type="password" placeholder="Contraseña" />
+        <button id="btn-login">Ingresar</button>
+      </div>
+      <div class="login-column">
+        <h3>Crear usuario</h3>
+        <input id="login-reg-username" placeholder="Usuario nuevo" />
+        <input id="login-reg-password" type="password" placeholder="Contraseña" />
+        <select id="login-reg-role">
+          <option value="admin">admin</option>
+          <option value="operator">operator</option>
+        </select>
+        <button id="btn-login-register">Registrar</button>
+      </div>
+    </div>
+    <p id="auth-message" class="message"></p>
+  </section>
+
+  <!-- Panel principal (oculto hasta login exitoso) -->
+  <section class="card" id="panel-card" style="display:none">
+    <div class="panel-header">
+      <h2>Panel Operacional</h2>
+      <div>
+        <span id="current-user"></span>
+        <button id="btn-logout">Cerrar sesión</button>
+      </div>
+    </div>
+
+    <hr />
+
+    <section class="subcard">
+      <h3>Vehículos</h3>
+      <div>
+        <input id="veh-plate" placeholder="Patente" />
+        <input id="veh-type" placeholder="Tipo" />
+        <input id="veh-brand" placeholder="Marca" />
+        <input id="veh-model" placeholder="Modelo" />
+        <input id="veh-year" type="number" placeholder="Año" />
+        <select id="veh-status">
+          <option value="active">active</option>
+          <option value="inactive">inactive</option>
+          <option value="maintenance">maintenance</option>
+        </select>
+        <button id="btn-add-vehicle">Agregar Vehículo</button>
+        <button id="btn-load-vehicles">Cargar Vehículos</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Patente</th>
+            <th>Tipo</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody id="vehicles-table"></tbody>
+      </table>
+      <p id="vehicles-message" class="message"></p>
+    </section>
+
+    <section class="subcard">
+      <h3>Mantenciones</h3>
+      <div>
+        <input id="mnt-vehicle-id" type="number" placeholder="ID Vehículo" />
+        <input id="mnt-date" type="date" />
+        <input id="mnt-cost" type="number" step="0.01" placeholder="Costo" />
+        <input id="mnt-by" placeholder="Realizada por" />
+        <input id="mnt-desc" placeholder="Descripción" />
+        <button id="btn-add-mnt">Agregar Mantención</button>
+        <button id="btn-load-mnt">Cargar Mantenciones</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Vehículo</th>
+            <th>Fecha</th>
+            <th>Costo</th>
+            <th>Descripción</th>
+          </tr>
+        </thead>
+        <tbody id="mnt-table"></tbody>
+      </table>
+      <p id="mnt-message" class="message"></p>
+    </section>
+  </section>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>

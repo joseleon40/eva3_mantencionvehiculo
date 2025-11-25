@@ -1,0 +1,33 @@
+CREATE DATABASE IF NOT EXISTS ev3_transport CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE ev3_transport;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(100) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  role ENUM('admin','operator') NOT NULL DEFAULT 'operator',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS vehicles (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  plate VARCHAR(20) NOT NULL UNIQUE,
+  type VARCHAR(50) NOT NULL,
+  brand VARCHAR(50),
+  model VARCHAR(50),
+  year INT,
+  status ENUM('active','inactive','maintenance') DEFAULT 'active',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS maintenance_records (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  vehicle_id INT NOT NULL,
+  description TEXT,
+  maintenance_date DATE NOT NULL,
+  cost DECIMAL(10,2) DEFAULT 0.00,
+  performed_by VARCHAR(100),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (vehicle_id) REFERENCES vehicles(id) ON DELETE CASCADE
+);
